@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}クイズゲーム{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{% static 'assets/favicon.ico' %}" type="image/x-icon">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+        crossorigin="anonymous">
+  <style>
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .header-links a, .header-links form button {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .header-links form {
+      display: inline;
+    }
+    .menu-links {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .menu-links a {
+      margin: 0 10px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      color: #666;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <h1>クイズゲーム</h1>
+    <div class="header-links">
+      {% if user.is_authenticated %}
+        <span>{{ user.username }} さん</span>
+        <form method="post" action="{% url 'accounts:logout' %}">
+          {% csrf_token %}
+          <button type="submit">ログアウト</button>
+        </form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">ログイン</a> |
+        <a href="{% url 'accounts:signup' %}">新規登録</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- メニュー -->
+  <div class="menu-links">
+    {% if not user.is_authenticated %}
+      <a href="{% url 'gameapp:register' %}">ユーザー登録</a>
+      <a href="{% url 'accounts:login' %}">ログイン</a>
+    {% endif %}
+
+    {% if request.resolver_match.url_name != 'index' %}
+      <a href="{% url 'gameapp:index' %}">ホーム</a>
+    {% endif %}
+
+    {% if request.resolver_match.url_name != 'quiz' %}
+      <a href="{% url 'gameapp:quiz' %}">クイズを始める</a>
+    {% endif %}
+
+    {% if request.resolver_match.url_name != 'scoreboard' %}
+      <a href="{% url 'gameapp:scoreboard' %}">スコアボード</a>
+    {% endif %}
+
+    {% if request.resolver_match.url_name != 'create_quiz' %}
+      <a href="{% url 'gameapp:create_quiz' %}">クイズ作成</a>
+    {% endif %}
+     </li>
+                        <li class="nav-item">
+                            <!--
+                            ナビゲーションメニューの「CONTACT」のリンク先を
+                            名前付きURLパターンcontactに設定する
+                            -->
+                            <a class="nav-link px-lg-3 py-3 py-lg-4"
+                               href="{% url 'gameapp:contact' %}">
+                               CONTACT</a>
+                        </li>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <main class="container py-4">
+    {% block contents %}{% endblock %}
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <hr>
+    <p>&copy; 2025 クイズゲーム</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+          crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}スコアボード{% endblock %}
+
+{% block contents %}
+  <div class="text-center">
+    <h2>スコアボード</h2>
+    <table class="table table-striped mt-4">
+      <thead>
+        <tr>
+          <th>ユーザー名</th>
+          <th>スコア</th>
+          <th>日付</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in scores %}
+          <tr>
+            <td>{{ entry.user.username }}</td>
+            <td>{{ entry.points }}</td>
+            <td>{{ entry.date|date:"Y年m月d日 H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3">まだスコアがありません。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if request.user.is_staff %}
+      <a href="{% url 'admin:gameapp_score_changelist' %}" class="btn btn-primary mt-3">管理画面へ</a>
+    {% endif %}
+  </div>
+{% endblock %}

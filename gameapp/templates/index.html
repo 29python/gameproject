@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}トップページ{% endblock %}
+
+{% block contents %}
+  <div class="text-center">
+    <h2>ようこそ、クイズゲームへ！</h2>
+    <p>知識を試して、スコアを競い合おう！</p>
+    <a href="{% url 'gameapp:quiz' %}" 
+       class="btn btn-success mt-3"
+       aria-label="クイズを始めるボタン">
+       クイズを始める
+    </a>
+  </div>
+{% endblock %}

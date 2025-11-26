@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}クイズ{% endblock %}
+
+{% block contents %}
+  <div class="text-center">
+    <h2>クイズに挑戦</h2>
+
+    <form method="post" action="{% url 'gameapp:submit_score' %}">
+      {% csrf_token %}
+
+      {% for question in questions %}
+        <div class="mb-4">
+          <!-- 問題文 -->
+          <p class="question-text"><strong>{{ question.text }}</strong></p>
+
+          <!-- 選択肢（中央配置＋縦並び＋文頭左揃え） -->
+          <div class="text-center">
+            {% for choice in question.choices.all %}
+              <div class="form-check text-start mb-2 d-block mx-auto" style="max-width: 300px;">
+                <input class="form-check-input"
+                       type="radio"
+                       name="q{{ question.id }}"
+                       value="{{ choice.id }}"
+                       id="choice{{ question.id }}-{{ forloop.counter }}">
+                <label class="form-check-label"
+                       for="choice{{ question.id }}-{{ forloop.counter }}">
+                  {{ choice.text }}
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- 問題削除リンク -->
+          <div class="mt-2">
+            <a href="{% url 'gameapp:delete_question' question.id %}" class="text-danger">
+              🗑 この問題を削除
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+
+      <!-- 回答送信ボタン -->
+      <div class="mt-4 text-center">
+        <button type="submit" class="btn btn-primary">送信</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

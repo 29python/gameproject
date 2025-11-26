@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}クイズ作成{% endblock %}
+
+{% block contents %}
+  <div class="text-center">
+    <h2>クイズを作成</h2>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- 問題フォーム -->
+      <div class="mb-4 text-start d-inline-block">
+        <h4>問題文</h4>
+        {{ q_form.as_p }}
+      </div>
+
+      <!-- 選択肢フォームセット -->
+      <div class="mb-4 text-start d-inline-block">
+        <h4>選択肢</h4>
+        {{ c_formset.management_form }}
+        {% for form in c_formset %}
+          {{ form.as_p }}
+        {% endfor %}
+      </div>
+
+      <!-- 作成ボタン -->
+      <div class="mt-3 text-center">
+        <button type="submit" class="btn btn-success">作成する</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

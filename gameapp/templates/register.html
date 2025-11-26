@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}ユーザー登録{% endblock %}
+
+{% block contents %}
+  <div class="text-center py-4">
+    <h2>ユーザー登録</h2>
+    <form method="post" class="d-inline-block text-start" style="max-width: 400px;">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary w-100 mt-3">登録</button>
+    </form>
+  </div>
+{% endblock %}
