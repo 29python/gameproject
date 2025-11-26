@@ -17,8 +17,7 @@ urlpatterns = [
 
     # 仮のユーザー登録ページ
     path('register/', views.register_view, name='register'),
-    path('contact/',
-         views.ContactView.as_view(),name='contact'),
+    path('contact/',views.ContactView.as_view(),name='contact'),
 
 
 ]
